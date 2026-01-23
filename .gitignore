@@ -1,0 +1,30 @@
+# --- Xcode ---
+# Ignore personal settings (The "Junk")
+xcuserdata/
+*.xcuserdatad
+*.xcuserstate
+project.xcworkspace/
+!project.xcworkspace/contents.xcworkspacedata
+
+# Ignore build artifacts
+DerivedData/
+build/
+
+# --- Google / Secrets ---
+# Protect your login credentials
+GoogleService-Info.plist
+.env
+Secrets.swift
+
+# --- macOS ---
+.DS_Store
+
+# --- Local Data ---
+# Ignore simulated golf course data or test databases
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.gpx
+
+# --- Dependencies ---
+.build/

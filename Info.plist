@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>com.googleusercontent.apps</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>YOUR_REVERSED_CLIENT_ID_HERE</string>
+            </array>
+        </dict>
+    </array>
+    <key>GIDClientID</key>
+    <string>YOUR_CLIENT_ID_HERE.apps.googleusercontent.com</string>
+    
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>BruteForceGolf needs your location to calculate shot distances on the course.</string>
+    <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+    <string>BruteForceGolf needs your location to track your round progress.</string>
+
+    <key>UIRequiredDeviceCapabilities</key>
+    <array>
+        <string>armv7</string>
+        <string>gps</string>
+    </array>
+</dict>
+</plist>

@@ -31,6 +31,48 @@ struct Bag: View {
                         }
                     }
                 }
+                Button(action: {addingClub = true}) {
+                    VStack {
+                        Text("+")
+                            .font(.largeTitle)
+                            .foregroundColor(.blue)
+                        Text("Add Club")
+                    }
+                }
+                            .sheet(isPresented: $addingClub) {
+                                VStack(spacing: 8) {
+                                    TextField("Name new club", text: $newClubName)
+                                        .textFieldStyle(RoundedBorderTextFieldStyle())
+                                    
+                                    Button(action: {
+                                        
+                                        if !newClubName.isEmpty && !clubs.contains(newClubName){
+                                            clubs.append(newClubName)
+                                            
+                                            newClubName = ""
+                                            addingClub.toggle()
+                                        } else{
+                                            showDuplicateClubAlert.toggle()
+                                        }
+                                    })
+                                    {
+                                        Text("Add to bag")
+                                    }
+                                    
+                                    .alert("Duplicate Club", isPresented: $showDuplicateClubAlert) {
+                                        Button("OK", role: .cancel) { }
+                                    } message: {
+                                        Text("You already have this club in your bag")
+                                    }
+                                    
+                                    Button(action: {
+                                        addingClub.toggle()
+                                    })
+                                    {
+                                        Text("Cancel")
+                                    }
+                                }
+                            }
                 
                 .navigationTitle("My Bag")
                 .navigationDestination(for: String.self) { clubName in
@@ -39,48 +81,7 @@ struct Bag: View {
             }
         }
         
-        Button(action: {addingClub = true}) {
-            VStack {
-                Text("+")
-                    .font(.largeTitle)
-                    .foregroundColor(.blue)
-                Text("Add Club")
-            }
-        }
-                    .sheet(isPresented: $addingClub) {
-                        VStack(spacing: 8) {
-                            TextField("Name new club", text: $newClubName)
-                                .textFieldStyle(RoundedBorderTextFieldStyle())
-                            
-                            Button(action: {
-                                
-                                if !newClubName.isEmpty && !clubs.contains(newClubName){
-                                    clubs.append(newClubName)
-                                    
-                                    newClubName = ""
-                                    addingClub.toggle()
-                                } else{
-                                    showDuplicateClubAlert.toggle()
-                                }
-                            })
-                            {
-                                Text("Add to bag")
-                            }
-                            
-                            .alert("Duplicate Club", isPresented: $showDuplicateClubAlert) {
-                                Button("OK", role: .cancel) { }
-                            } message: {
-                                Text("You already have this club in your bag")
-                            }
-                            
-                            Button(action: {
-                                addingClub.toggle()
-                            })
-                            {
-                                Text("Cancel")
-                            }
-                        }
-                    }
+
             }
         }
 

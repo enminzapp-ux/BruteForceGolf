@@ -15,13 +15,16 @@ struct LoginView: View {
     let shotTracker: ShotTracker
     
     var body: some View {
-        VStack(spacing: 30) {
-            Text("Welcome, \(userName)!")
+        VStack {
+            Text("Brute Force Launch Monitor")
                 .font(.title)
+            Text("Sign in to start tracking shots ⛳️")
+                .padding(.bottom, 30)
             if !isLoggedIn {
                 GoogleSignInButton(scheme: .dark, style: .standard, state: .normal) {
                     performGoogleSignIn()
                 }
+                .frame(width: 200, height: 45)
             } else {
                 Button("Sign Out") {
                     GIDSignIn.sharedInstance.signOut()
@@ -31,6 +34,7 @@ struct LoginView: View {
                 }
             }
         }
+        
     }
     
     func performGoogleSignIn() {
@@ -66,5 +70,4 @@ struct LoginView: View {
         }
     }
 }
-
 

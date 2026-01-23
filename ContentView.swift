@@ -13,7 +13,7 @@ struct ContentView: View {
     @State private var shotTracker = ShotTracker()
     
     var body: some View {
-        Group {
+        ZStack {
             if isLoggedIn {
                 VStack {
                     Text("Brute Force Launch Monitor")

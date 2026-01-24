@@ -11,4 +11,4 @@ class ShotSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Shot
-        fields = ['id', 'club', 'club_name', 'distance', 'created_at']
+        fields = ['id', 'club', 'club_name', 'distance', 'date']

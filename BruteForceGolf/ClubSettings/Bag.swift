@@ -45,7 +45,6 @@ struct Bag: View {
                                         .textFieldStyle(RoundedBorderTextFieldStyle())
                                     
                                     Button(action: {
-                                        
                                         if !newClubName.isEmpty && !clubs.contains(newClubName){
                                             clubs.append(newClubName)
                                             

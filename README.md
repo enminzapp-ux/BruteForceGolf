@@ -1,2 +1,2 @@
 # BruteForceGolf
-First iOS application
+First launch monitor app

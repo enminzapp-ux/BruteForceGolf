@@ -38,36 +38,47 @@ struct LoginView: View {
     }
     
     func performGoogleSignIn() {
-        guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-              let rootViewController = windowScene.windows.first?.rootViewController else { return }
-        
-        GIDSignIn.sharedInstance.signIn(withPresenting: rootViewController) { result, error in
-            if let error = error {
-                print("🚨 Login failed: \(error.localizedDescription)")
-                return
+            guard let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+                  let rootViewController = windowScene.windows.first?.rootViewController else { return }
+            
+            GIDSignIn.sharedInstance.signIn(withPresenting: rootViewController) { result, error in
+                if let error = error {
+                    print("🚨 Login failed: \(error.localizedDescription)")
+                    return
+                }
+                
+                guard let user = result?.user else { return }
+                
+                // 1. Get the Google ID Token (The Key)
+                guard let idToken = user.idToken?.tokenString else {
+                    print("❌ No ID Token found!")
+                    return
+                }
+                
+                print("found google token, sending to Django...")
+                
+                // 2. Send it to Django to swap for a backend token
+                NetworkManager.shared.login(googleToken: idToken) { success in
+                    if success {
+                        // 3. If Django says OK, update the UI
+                        let name = user.profile?.name ?? "User"
+                        let email = user.profile?.email ?? ""
+                        
+                        UserDefaults.standard.set(true, forKey: "isLoggedIn")
+                        UserDefaults.standard.set(name, forKey: "userName")
+                        UserDefaults.standard.set(email, forKey: "userEmail")
+                        
+                        self.userName = name
+                        self.isLoggedIn = true
+                        self.userEmail = email
+                        
+                        // 4. Load the user's specific data
+                        shotTracker.loadData()
+                    } else {
+                        print("❌ Django rejected the login. Check server logs.")
+                    }
+                }
             }
-            
-            // This extracts the user info after logging in
-            guard let user = result?.user else { return }
-            
-            let name = user.profile?.name ?? "User"
-            let email = user.profile?.email ?? ""
-            
-            // Save to UserDefaults (Learn what this really does)
-            UserDefaults.standard.set(true, forKey: "isLoggedIn")
-            UserDefaults.standard.set(name, forKey: "userName")
-            UserDefaults.standard.set(email, forKey: "userEmail")
-            
-            // Update state
-            self.userName = name
-            self.isLoggedIn = true
-            self.userEmail = email
-            
-            // Set user in shot tracker
-            shotTracker.setUser(email: email)
-            
-            print("✅ Successfully logged in as \(email)")
         }
-    }
 }
 

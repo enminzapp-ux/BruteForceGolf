@@ -15,5 +15,10 @@
 	</array>
 	<key>GIDClientID</key>
 	<string>731086822080-qhd9s6b522roha689mm2nl7aad3daave.apps.googleusercontent.com</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsArbitraryLoads</key>
+		<true/>
+	</dict>
 </dict>
 </plist>

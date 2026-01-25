@@ -6,7 +6,7 @@
 //
 
 import CoreLocation
-import Observation // Modern way to sync data with UI
+import Observation
 import Foundation
 
 @Observable

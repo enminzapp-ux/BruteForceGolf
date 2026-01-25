@@ -13,15 +13,18 @@ struct ContentView: View {
     @State private var shotTracker = ShotTracker()
     
     var body: some View {
-        Group {
+        ZStack {
             if isLoggedIn {
                 VStack {
                     Text("Brute Force Launch Monitor")
                         .font(.headline)
                     Text("Welcome back, \(userName)")
+                    
+                    // The Bag view will now automatically see the data from ShotTracker
                     Bag()
         
                     Spacer()
+                    
                     Button("Log Out") {
                         // Clear saved login info
                         UserDefaults.standard.set(false, forKey: "isLoggedIn")
@@ -32,19 +35,14 @@ struct ContentView: View {
                         self.isLoggedIn = false
                         self.userEmail = ""
                     }
+                    .padding()
                 }
                 
             } else {
                 LoginView(userName: $userName, isLoggedIn: $isLoggedIn, userEmail: $userEmail, shotTracker: shotTracker)
             }
         }
-        .environment(shotTracker)
-        .onAppear {
-            // Restore the user session when app opens
-            if isLoggedIn && !userEmail.isEmpty {
-                shotTracker.setUser(email: userEmail)
-            }
-        }
+        .environment(shotTracker) // Passes data down to Bag()
     }
 }
 

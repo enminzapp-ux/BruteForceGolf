@@ -28,3 +28,9 @@ Secrets.swift
 
 # --- Dependencies ---
 .build/
+
+# Django Backend
+backend/venv/
+backend/*.sqlite3
+backend/__pycache__/
+*.pyc

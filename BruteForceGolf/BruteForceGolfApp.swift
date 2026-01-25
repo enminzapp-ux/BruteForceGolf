@@ -7,15 +7,9 @@
 
 import SwiftUI
 import GoogleSignIn
-import FirebaseCore
-
 @main
 struct BruteForceGolfApp: App {
     @State private var locationManager = LocationManager()
-    
-    init() {
-        FirebaseApp.configure()
-    }
     
     var body: some Scene {
         WindowGroup {

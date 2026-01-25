@@ -3,10 +3,11 @@ import Foundation
 class NetworkManager {
     static let shared = NetworkManager()
     
-    // ⚠️ IMPORTANT: Replace this with your computer's IP address.
-    // If you are using the Simulator, you can use "http://127.0.0.1:8000/api"
-    // If you are using a PHYSICAL PHONE, use your Mac's IP (e.g., 192.168.1.15)
-    private let baseURL = "http://192.168.1.155:8000/api"
+    // When developing use this baseURL and run python manage.py runserver 0.0.0.0:8000
+    // private let baseURL = "http://192.168.1.155:8000/api"
+    
+    // When disconnecting from Xcode
+    private let baseURL = "https://bruteforcegolf.onrender.com/api"
     
     // MARK: - Token Storage
     // This saves the Django Token to your phone's memory so it persists even if you close the app.

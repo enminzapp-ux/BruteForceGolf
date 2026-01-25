@@ -39,8 +39,6 @@ struct ContentView: View {
                 }
                 
             } else {
-                // Note: We are keeping the old LoginView for now just to get the app running,
-                // even though it doesn't talk to Django yet.
                 LoginView(userName: $userName, isLoggedIn: $isLoggedIn, userEmail: $userEmail, shotTracker: shotTracker)
             }
         }
